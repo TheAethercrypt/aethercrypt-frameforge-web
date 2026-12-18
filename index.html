@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d14"><title>FrameForge — The Aethercrypt</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="homeView" class="home-view">
+  <header class="home-topbar">
+    <div class="brand"><div class="brand-mark">✦</div><div><strong>FRAMEFORGE</strong><small>AN AETHERCRYPT CREATION</small></div></div>
+    <div class="home-actions"><span id="accountStatus" class="account-status">LOCAL WORKSPACE</span><button id="loginBtn" class="outline-btn">Sign in with Google</button></div>
+  </header>
+  <main class="home-main">
+    <div class="welcome-row"><div><p class="eyebrow">YOUR CREATIVE ARCHIVE</p><h1>Your projects<span>.</span></h1><p class="subheading">Every story begins with a frame.</p></div><button id="createProjectBtn" class="primary-btn">＋ Create new project</button></div>
+    <section class="project-toolbar"><span id="projectCount">0 PROJECTS</span><span>THE AETHERCRYPT · FRAMEFORGE</span></section>
+    <section id="projectGrid" class="project-grid"></section>
+    <div id="emptyProjects" class="empty-projects"><div>✧</div><strong>Your archive is waiting.</strong><span>Create your first project to enter the editing chamber.</span><button id="emptyCreateBtn" class="outline-btn">Create a project</button></div>
+  </main>
+  <footer class="home-footer">THE AETHERCRYPT <i>✦</i> FRAMEFORGE WEB <span>LOCAL BETA</span></footer>
+</div>
+
+<div id="editorView" class="app-shell hidden">
+<header class="topbar">
+  <button id="backHomeBtn" class="back-btn" title="Back to projects">←</button>
+  <div class="brand"><div class="brand-mark">✦</div><div><strong>FRAMEFORGE</strong><small>AN AETHERCRYPT CREATION</small></div></div>
+  <div class="project-name"><span class="status-dot"></span><input id="projectName" value="Proyecto nuevo" aria-label="Project name"><span id="saveStatus">Saved locally</span></div>
+  <div class="top-actions"><button id="saveProjectBtn" class="quiet">Save</button><button id="exportProjectBtn" class="quiet">Export project</button><label class="button quiet file-label">Import project<input id="importProjectInput" type="file" accept=".json,.xml,.edl,application/json,text/xml"></label><button id="renderBtn" class="primary-btn small">Export video</button></div>
+</header>
+<main class="workspace" id="workspace">
+  <aside class="left-panel panel resizable-panel" data-panel="media">
+    <div class="panel-heading"><span>MEDIA LIBRARY</span><span class="muted" id="assetCount">0 assets</span></div>
+    <label class="import-drop" id="importDrop"><span class="upload-icon">＋</span><strong>Import media</strong><small>Video, audio and images</small><input id="mediaInput" type="file" accept="video/*,audio/*,image/*" multiple></label>
+    <div class="library-tools"><span>PROJECT ASSETS</span><button id="clearMediaBtn" class="icon-btn">⌫</button></div><div id="mediaList" class="media-list"><div class="empty-state">Your imported media will appear here.</div></div>
+    <div class="panel-foot">Media remains local to this browser session.</div>
+  </aside>
+  <div class="resize-handle vertical" data-resize="media" role="separator" aria-label="Resize media panel"></div>
+  <section class="center-panel">
+    <div class="preview-toolbar"><span>PREVIEW MONITOR</span><div class="preview-tools"><span id="previewTime">00:00:00:0</span><button id="fullscreenBtn" class="icon-btn">⛶</button></div></div>
+    <div class="preview-stage" id="previewStage"><div class="preview-frame" id="previewFrame"><div class="preview-placeholder" id="previewPlaceholder"><div class="placeholder-star">✧</div><strong>Your canvas awaits.</strong><span>Import media and add it to the timeline.</span></div><video id="videoPreview" playsinline muted></video><img id="imagePreview" alt="Preview"></div></div>
+    <div class="transport"><div class="transport-left"><button id="toStartBtn" class="transport-btn">|◀</button><button id="playBtn" class="play-btn">▶</button><button id="toEndBtn" class="transport-btn">▶|</button></div><div class="transport-center"><span id="currentTime">00:00:00.0</span><span class="transport-divider">/</span><span id="totalTime">00:00:30.0</span></div><div class="transport-right"><label>ZOOM <input id="zoomRange" type="range" min="30" max="180" value="80"></label><span id="zoomValue">80%</span></div></div>
+  </section>
+  <div class="resize-handle vertical" data-resize="inspector" role="separator" aria-label="Resize inspector panel"></div>
+  <aside class="right-panel panel resizable-panel" data-panel="inspector">
+    <div class="panel-heading"><span>INSPECTOR</span><span class="muted" id="selectedLabel">NO SELECTION</span></div>
+    <div id="inspectorEmpty" class="inspector-empty"><div>◈</div><strong>Nothing selected</strong><span>Select a clip on the timeline to edit its properties.</span></div>
+    <div id="inspector" class="inspector hidden"><div class="inspector-title"><span id="clipTitle">Clip</span><button id="deleteClipBtn" class="icon-btn danger">⌫</button></div>
+      <label class="field">Start time <input id="clipStart" type="number" min="0" step=".1"></label><label class="field">Duration <input id="clipDuration" type="number" min=".1" step=".1"></label>
+      <div class="field"><div class="field-row"><label for="clipScale">Scale</label><output id="scaleOutput">100%</output></div><input id="clipScale" type="range" min="10" max="250" value="100"></div>
+      <div class="field"><div class="field-row"><label for="clipOpacity">Opacity</label><output id="opacityOutput">100%</output></div><input id="clipOpacity" type="range" min="0" max="100" value="100"></div>
+      <label class="field">Rotation <input id="clipRotation" type="number" min="-360" max="360"></label><div class="inspector-note">Transform values apply to the selected visual clip.</div><button id="duplicateClipBtn" class="wide-button">Duplicate clip</button>
+    </div>
+  </aside>
+</main>
+<section class="timeline-panel panel"><div class="timeline-header"><div class="timeline-title"><span>TIMELINE</span><span class="muted">MULTI-TRACK WORKSPACE</span></div><div class="timeline-actions"><button id="addTrackBtn" class="quiet">＋ Add track</button><button id="deleteTrackBtn" class="quiet">Delete empty track</button><button id="splitBtn" class="quiet">Split at playhead</button></div></div>
+<div class="timeline-scroll" id="timelineScroll"><div class="timeline-ruler-row"><div class="track-label ruler-label">TRACKS</div><div class="ruler-area" id="rulerArea"><div id="rulerTicks"></div><div class="playhead" id="playhead"><div class="playhead-cap"></div></div></div></div><div id="tracks"></div></div><div class="timeline-footer"><span>Drag media onto a track. Drop below the last track to create another.</span><span id="trackCount">1 track</span></div></section>
+<footer class="app-footer"><span>THE AETHERCRYPT <i>✦</i> FRAMEFORGE WEB</span><span>LOCAL BETA · v0.2</span></footer>
+</div>
+
+<div id="exportModal" class="modal-backdrop hidden"><section class="modal"><button class="modal-close" id="closeExport">×</button><p class="eyebrow">RENDER CHAMBER</p><h2>Export your film</h2><p class="modal-desc">Choose your output resolution. MP4 conversion uses an in-browser encoder and may take a while.</p>
+<label class="field">Format<select id="exportFormat"><option value="mp4">MP4 (H.264)</option><option value="webm">WebM</option></select></label>
+<label class="field">Resolution<select id="exportResolution"><option value="1280x720">HD · 1280 × 720</option><option value="1920x1080" selected>Full HD · 1920 × 1080</option><option value="2560x1440">QHD · 2560 × 1440</option><option value="3840x2160">4K · 3840 × 2160</option></select></label>
+<label class="field">Frame rate<select id="exportFps"><option>24</option><option selected>30</option><option>60</option></select></label>
+<div id="exportProgress" class="export-progress hidden"><div class="progress-track"><span id="progressBar"></span></div><small id="progressText">Preparing…</small></div>
+<div class="modal-actions"><button id="cancelExport" class="outline-btn">Cancel</button><button id="startExport" class="primary-btn">Start export</button></div>
+<p class="fine-print">MP4 export depends on browser codec support. This beta exports the visual timeline; advanced audio mixing and effects are not included yet.</p></section></div>
+<div id="importModal" class="modal-backdrop hidden"><section class="modal"><button class="modal-close" id="closeImport">×</button><p class="eyebrow">PROJECT MIGRATION</p><h2>Import another editor</h2><p class="modal-desc">Choose a project file exported by another editor. Direct proprietary project conversion is not yet available.</p>
+<div class="compat-list"><div><b>CapCut</b><span>Not yet supported — proprietary project package.</span></div><div><b>Alight Motion</b><span>Not yet supported — project format needs a converter.</span></div><div><b>Keyflow</b><span>Format needs verification before a reliable importer can be built.</span></div><div><b>JSON / XML / EDL</b><span>Basic interchange import is the planned first adapter.</span></div></div><label class="field">Select interchange file<input id="interchangeInput" type="file" accept=".json,.xml,.edl"></label><button id="importInterchange" class="primary-btn full">Choose file</button></section></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
